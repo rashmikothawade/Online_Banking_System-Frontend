@@ -7,8 +7,7 @@ function Login() {
     let { register, handleSubmit } = useForm();
     let navigate = useNavigate();
 
-   async function onLogin(data) {
-
+  async function onLogin(data) {
     try {
         const response = await axios.post(
             "http://localhost:8080/customer/login",
@@ -18,7 +17,7 @@ function Login() {
         alert("Login Successfully!");
 
         if (response.data.role === "ADMIN") {
-            navigate("/admin/dashboard");
+            navigate("/admindashboard");
         } else {
             navigate("/dashboard/" + response.data.customerId);
         }
