@@ -14,6 +14,9 @@ import UpdateProfile from './Pages/Customer/UpdateProfile'
 import Withdraw from './Pages/Customer/Withdraw'
 import Deposite from './Pages/Customer/Deposite'
 import TransactionHistory from './Pages/Customer/TransactionHistory'
+import CustomerList from './Pages/Admin/CustomerList'
+import AccountList from './Pages/Admin/AccountList'
+import TransactionList from './Pages/Admin/TransactionList'
 
 function App() {
 
@@ -33,14 +36,14 @@ function App() {
           <Route path='/dashboard/:customerId' element={<Dashboard />}></Route>
           <Route path='/addAccount/:customerId' element={<AddAccount />}></Route>
           <Route path='/update-profile/:customerId' element={<UpdateProfile />}></Route>
-          {/* <Route path='/withdraw/:accountNumber' element={<Withdraw/>}></Route> */}
+
           <Route path="/deposit/:customerId/:accountNumber" element={<Deposite />} />
-          {/* <Route path='/deposite/:accountNumber' element={<Deposite/>}></Route> */}
           <Route path="/withdraw/:customerId/:accountNumber" element={<Withdraw />} />
           <Route path='/transactionHistory/:customerId/:accountNumber' element={<TransactionHistory />}></Route>
-          {/* <Route path="/transaction/:customerId/:accountNumber" element={<TransactionHistory />} />
-          <Route path='/transactionHistory/:customerId/:accountNumber' element={<TransactionHistory />} />
-          <Route path="/transaction/:customerId/:accountNumber" element={<TransactionHistory />} /> */}
+          <Route path="/customerList" element={<CustomerList/>} />
+          <Route path='/accountList' element={<AccountList/>}></Route>
+          <Route path='/allAccountTransactions' element={<TransactionList/>}></Route>
+          
         </Routes>
       </BrowserRouter>
 
